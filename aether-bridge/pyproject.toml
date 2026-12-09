@@ -1,0 +1,23 @@
+[project]
+name = "aether-bridge"
+version = "3.0.0"
+description = "Open-source self-hosted HTTPS bridge for Aether Chrono & Aether AI Garmin Connect IQ apps"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "psutil>=6.1.0",
+]
+
+[project.optional-dependencies]
+local-whisper = ["faster-whisper>=1.1.0"]
+dev = ["pytest>=8.3.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

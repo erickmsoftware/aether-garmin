@@ -1,0 +1,17 @@
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+*.der
+*.pem
+*.p12
+
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# OS Metadata
+.DS_Store

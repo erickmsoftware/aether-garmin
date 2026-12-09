@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Suite — Luxury AMOLED Watch Face &amp; Self-Hosted AI Deck for Garmin</title>
+  <meta name="description" content="Aether Chrono and Aether AI for Garmin Connect IQ AMOLED watches: Swiss-inspired horology, 18 themes, 22+ complications, push-to-talk local LLM assistant, and live GPU telemetry." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aether Suite — Precision Horology &amp; Private Wrist AI for Garmin" />
+  <meta property="og:description" content="Aether Chrono (46 AMOLED watches) &amp; Aether AI (23 mic-equipped watches). Works 100% standalone or with your self-hosted LLM &amp; homelab bridge." />
+  <meta property="og:image" content="assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aether Suite for Garmin Connect IQ" />
+  <meta name="twitter:description" content="Swiss-inspired luxury watch face + self-hosted push-to-talk AI &amp; GPU cluster deck." />
+  <meta name="twitter:image" content="assets/og-card.png" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --surface: #0b1120;
+      --surface2: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #2dd4bf;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(45, 212, 191, 0.09), transparent 45%),
+                  radial-gradient(circle at 15% 40%, rgba(56, 189, 248, 0.06), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.14em; font-size: 0.98rem; color: var(--text); }
+    .brand img { width: 28px; height: 28px; border-radius: 50%; }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 42px; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 18px; }
+    .lead { max-width: 700px; margin: 0 auto 30px; color: var(--muted); font-size: 1.08rem; }
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 28px auto 12px;
+      padding: 18px 28px;
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 780px;
+    }
+    .stat { text-align: center; min-width: 110px; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--text); }
+    .stat span { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; margin: 40px 0 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(45, 212, 191, 0.45); }
+    .card img.banner { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head h2 { font-size: 1.5rem; }
+    .price {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+    .price.cyan { background: rgba(56, 189, 248, 0.12); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+    .card p { color: var(--muted); margin-bottom: 18px; font-size: 0.96rem; }
+    ul.feats { list-style: none; margin-bottom: 24px; }
+    ul.feats li { padding: 5px 0; color: #cbd5e1; font-size: 0.93rem; }
+    ul.feats li::before { content: "✦ "; color: var(--teal); }
+    .btn {
+      display: inline-block;
+      margin-top: auto;
+      text-align: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .section { padding: 52px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.75rem; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 760px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(45, 212, 191, 0.15); border-color: var(--teal); color: var(--teal); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 18px; }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot:hover { transform: translateY(-3px); border-color: var(--teal); }
+    .shot img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 10px; }
+    .shot span { font-size: 0.84rem; color: #cbd5e1; font-weight: 600; }
+    .hidden { display: none; }
+    .code-wrap { position: relative; margin-top: 16px; }
+    .codebox {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--teal);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+      cursor: pointer;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(520px, 92vw); max-height: 85vh; border-radius: 20px; border: 1px solid var(--border); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="assets/favicon.png" alt="Aether icon" />
+        AETHER <span>SUITE</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#gallery">Screens</a>
+        <a href="#bridge">Self-Hosted Bridge</a>
+        <a href="support.html">Setup &amp; Watches</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">GARMIN CONNECT IQ · MULTI-RESOLUTION AMOLED · v3.0</div>
+      <h1>Precision Horology Meets<br />Private Wrist Intelligence.</h1>
+      <p class="lead">
+        Engineered natively in Monkey C for Garmin AMOLED smartwatches. Run <strong>Aether Chrono</strong> 100% standalone out of the box, or connect your self-hosted LLM, GPU homelab, and smart home with <strong>Aether AI</strong> and our open-source bridge.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>46</strong><span>AMOLED Watches</span></div>
+        <div class="stat"><strong>18</strong><span>Luxury Themes</span></div>
+        <div class="stat"><strong>22+</strong><span>Complications</span></div>
+        <div class="stat"><strong>0</strong><span>Cloud Tracking</span></div>
+      </div>
+    </section>
+
+    <section id="apps" class="grid">
+      <article class="card">
+        <img class="banner" src="assets/aether-chrono-banner.png" alt="Aether Chrono luxury watch face banner" />
+        <div class="card-body">
+          <div class="card-head">
+            <h2>Aether Chrono</h2>
+            <span class="price">Watch Face · $4.00 USD</span>
+          </div>
+          <p>Swiss-inspired luxury watch face supporting 46 round AMOLED Garmin watches (360px to 466px) with zero-polling standalone battery optimization.</p>
+          <ul class="feats">
+            <li>7 distinct digital, analog, dress &amp; tactical GMT layouts</li>
+            <li>18 curated themes, 5 sculpted hand sets, 7 dial finishes &amp; 5 bezels</li>
+            <li>22+ live health, weather, sun &amp; optional cluster telemetry complications</li>
+            <li>Native System 8+ on-watch <code>WatchFaceConfig</code> customization</li>
+            <li>OLED-safe pixel-shifting Always-On Display (5 AOD styles)</li>
+          </ul>
+          <a class="btn" href="support.html#chrono">Setup Guide &amp; 46 Supported Watches</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="banner" src="assets/aether-ai-banner.png" alt="Aether AI voice companion banner" />
+        <div class="card-body">
+          <div class="card-head">
+            <h2>Aether AI</h2>
+            <span class="price cyan">Companion App · $5.00 USD</span>
+          </div>
+          <p>Private push-to-talk AI assistant, smart home control deck, and live GPU cluster monitor for all 23 CIQ 6.0.3+ mic-equipped round AMOLED watches.</p>
+          <ul class="feats">
+            <li>16 kHz Opus/WAV microphone capture with hardware noise reduction (NREC)</li>
+            <li>Fast Local LLM toggle vs. full AI agent execution with paginated replies</li>
+            <li>Live multi-node GPU utilization bars, temps, VRAM &amp; wattage</li>
+            <li>Smart home scene &amp; speaker deck + service restart controls</li>
+            <li>100% private: talks solely to your own self-hosted HTTPS bridge</li>
+          </ul>
+          <a class="btn" href="support.html#bridge">Deploy Open-Source Bridge</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Live Interface Gallery</h2>
+      <p class="section-sub">Click any dial or screen to inspect full-size AMOLED clarity across all modes.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('chrono', this)">Aether Chrono (5 Views)</button>
+        <button class="tab-btn" onclick="showTab('ai', this)">Aether AI (5 Views)</button>
+      </div>
+      <div id="tab-chrono" class="gallery">
+        <div class="shot" onclick="openLb('assets/screens/chrono-1.png')"><img src="assets/screens/chrono-1.png" alt="Classic Split" /><span>Classic Split</span></div>
+        <div class="shot" onclick="openLb('assets/screens/chrono-2.png')"><img src="assets/screens/chrono-2.png" alt="Analog Chronograph" /><span>Analog Chronograph</span></div>
+        <div class="shot" onclick="openLb('assets/screens/chrono-3.png')"><img src="assets/screens/chrono-3.png" alt="Executive Dress" /><span>Executive Dress</span></div>
+        <div class="shot" onclick="openLb('assets/screens/chrono-4.png')"><img src="assets/screens/chrono-4.png" alt="Tactical GMT Telemetry" /><span>Tactical GMT</span></div>
+        <div class="shot" onclick="openLb('assets/screens/chrono-5.png')"><img src="assets/screens/chrono-5.png" alt="Always-On Display" /><span>Always-On (AOD)</span></div>
+      </div>
+      <div id="tab-ai" class="gallery hidden">
+        <div class="shot" onclick="openLb('assets/screens/ai-1.png')"><img src="assets/screens/ai-1.png" alt="Push-to-Talk Home" /><span>Push-to-Talk Orb</span></div>
+        <div class="shot" onclick="openLb('assets/screens/ai-2.png')"><img src="assets/screens/ai-2.png" alt="Live GPU Cluster" /><span>Live GPU Cluster</span></div>
+        <div class="shot" onclick="openLb('assets/screens/ai-3.png')"><img src="assets/screens/ai-3.png" alt="Voice Waveform" /><span>Opus Voice Capture</span></div>
+        <div class="shot" onclick="openLb('assets/screens/ai-4.png')"><img src="assets/screens/ai-4.png" alt="Paginated Reply" /><span>Paginated Replies</span></div>
+        <div class="shot" onclick="openLb('assets/screens/ai-5.png')"><img src="assets/screens/ai-5.png" alt="Diagnostics v3.0" /><span>Diagnostics v3.0</span></div>
+      </div>
+    </section>
+
+    <section id="bridge" class="section">
+      <h2>5-Minute Open-Source Self-Hosted Bridge</h2>
+      <p class="section-sub">
+        Aether never routes your voice or telemetry through developer servers. Run the included MIT-licensed <code>aether-bridge/</code> FastAPI Docker container on any Mac, Linux box, or GPU server running Ollama, llama.cpp, vLLM, LM Studio, or OpenAI-compatible APIs:
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode()">Copy</button>
+        <pre id="bridge-cmd" class="codebox">cd aether-bridge
+cp .env.example .env
+# Generate token: python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+# Set AETHER_API_TOKEN and LLM_BASE_URL inside .env
+docker compose up -d --build
+tailscale serve --bg --https=9445 http://127.0.0.1:8796</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLb()">
+    <img id="lb-img" src="" alt="Preview" />
+  </div>
+
+  <footer class="container">
+    <div>© 2026 Aether Suite by Erick Murillo. Independent software — not affiliated with or endorsed by Garmin Ltd.</div>
+    <div>
+      <a href="support.html">Support &amp; FAQ</a> &nbsp;·&nbsp;
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(name, btn) {
+      document.getElementById('tab-chrono').classList.toggle('hidden', name !== 'chrono');
+      document.getElementById('tab-ai').classList.toggle('hidden', name !== 'ai');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function openLb(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLb() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function copyCode() {
+      const txt = document.getElementById('bridge-cmd').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.querySelector('.copy-btn');
+        b.textContent = 'Copied!';
+        setTimeout(() => b.textContent = 'Copy', 1800);
+      });
+    }
+  </script>
+</body>
+</html>

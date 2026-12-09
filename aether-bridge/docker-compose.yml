@@ -1,0 +1,11 @@
+services:
+  aether-bridge:
+    build: .
+    container_name: aether-bridge
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${AETHER_PORT:-8796}:8796"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

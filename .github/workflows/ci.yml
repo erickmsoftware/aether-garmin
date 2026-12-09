@@ -1,0 +1,27 @@
+name: Aether Bridge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aether-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Check formatting & lint
+        run: |
+          uvx ruff format --check app tests
+          uvx ruff check app tests
+      - name: Run API contract tests
+        run: uv run pytest -q tests/test_contract.py

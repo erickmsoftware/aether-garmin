@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup, Supported Watches &amp; Support — Aether Suite</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #05080f; color: #e2e8f0; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    h1, h2, h3 { color: #f8fafc; margin-top: 30px; }
+    h1 { font-size: 2rem; margin-top: 0; }
+    a { color: #2dd4bf; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 6px; color: #99f6e4; }
+    pre { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; overflow-x: auto; }
+    .box { background: #0b1120; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; margin: 20px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; }
+    .chip.pro { border-color: rgba(45, 212, 191, 0.35); color: #99f6e4; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">← Back to Aether Suite</a></p>
+  <h1>Setup Guide, Compatibility &amp; Support</h1>
+
+  <h2 id="chrono">1. Aether Chrono (Watch Face)</h2>
+  <div class="box">
+    <h3>Works 100% Standalone Out of the Box</h3>
+    <p>No server, API key, or subscription is required. Customize all 7 layouts, 18 themes, 5 sculpted hand sets, 7 dial finishes, 5 outer bezels, and 22+ complications in the <strong>Garmin Connect IQ</strong> mobile app — or directly on your wrist on all 23 System 8+ AMOLED watches via <strong>Hold UP → Watch Face → Customize</strong>.</p>
+    <p><strong>Touch-and-Hold:</strong> Press and hold any complication card on supported touch AMOLED watches to launch the native Garmin widget.</p>
+  </div>
+
+  <h2 id="bridge">2. Connecting Aether AI &amp; Optional Bridge Telemetry</h2>
+  <ol>
+    <li>Deploy the open-source <code>aether-bridge/</code> FastAPI server (supports Ollama, llama.cpp, vLLM, LM Studio, OpenRouter, OpenAI, Whisper STT, NVIDIA/system metrics, and Home Assistant webhooks).</li>
+    <li>Expose your bridge over valid HTTPS (Garmin Connect rejects self-signed certificates):
+      <ul>
+        <li><strong>Tailscale Serve (Private VPN — Recommended):</strong> <code>tailscale serve --bg --https=9445 http://127.0.0.1:8796</code> (keep Tailscale active on your paired phone).</li>
+        <li><strong>Cloudflare Tunnel:</strong> Route a domain/subdomain to <code>http://127.0.0.1:8796</code>.</li>
+      </ul>
+    </li>
+    <li>Open the <strong>Garmin Connect IQ</strong> phone app → <strong>My Device</strong> → <strong>Aether AI</strong> (or <strong>Aether Chrono</strong>) → <strong>Settings</strong>.</li>
+    <li>Paste your <strong>AI Bridge HTTPS URL</strong>, <strong>AI Bridge Bearer Token</strong>, and optional <strong>Cluster / Host Name</strong>, then tap <strong>Save</strong>.</li>
+    <li>On your watch, open <strong>Aether AI → Deck → Diagnostics</strong> to verify <code>PHONE BLE: CONNECTED</code>, <code>BRIDGE: 200 OK</code>, and <code>MIC API: OPUS · NREC OK</code>.</li>
+  </ol>
+
+  <h2 id="devices">3. Supported Garmin AMOLED Watches</h2>
+  <div class="box">
+    <h3>23 System 8+ Mic-Equipped Flagships — Aether Chrono (On-Watch Customize) + Aether AI</h3>
+    <div class="chips">
+      <span class="chip pro">Forerunner 970</span><span class="chip pro">Forerunner 570 (42/47mm)</span><span class="chip pro">Forerunner 170 / Music</span><span class="chip pro">Forerunner 70</span>
+      <span class="chip pro">fēnix 9 (43/47mm)</span><span class="chip pro">fēnix 9 Pro (43/47/51mm)</span><span class="chip pro">fēnix 8 (43/47mm)</span><span class="chip pro">fēnix 8 Pro 47mm</span><span class="chip pro">fēnix E</span>
+      <span class="chip pro">Venu 4 (41/45mm)</span><span class="chip pro">vívoactive 6</span><span class="chip pro">MARQ (Gen 3)</span><span class="chip pro">D2 Mach 2 / Pro</span><span class="chip pro">Approach S72 (43/47mm)</span>
+    </div>
+    <h3>23 Additional Flagship Round AMOLED Watches — Full Aether Chrono Support</h3>
+    <div class="chips">
+      <span class="chip">Forerunner 965</span><span class="chip">Forerunner 265 / 265S</span><span class="chip">Forerunner 165 / Music</span>
+      <span class="chip">epix (Gen 2)</span><span class="chip">epix Pro (42/47/51mm)</span><span class="chip">Venu 3 / 3S</span><span class="chip">vívoactive 5</span>
+      <span class="chip">MARQ (Gen 2) / Aviator</span><span class="chip">D2 Mach 1</span><span class="chip">Descent Mk3 (43/51mm)</span><span class="chip">Descent G2</span>
+      <span class="chip">Approach S70 (42/47mm)</span><span class="chip">Approach S50</span><span class="chip">Instinct 3 AMOLED (45/50mm)</span>
+    </div>
+  </div>
+
+  <h2>4. Troubleshooting FAQ</h2>
+  <ul>
+    <li><strong>"Phone not connected (BLE)" (-104):</strong> Ensure Garmin Connect is running on your smartphone and Bluetooth is connected.</li>
+    <li><strong>"Link timeout" (-2 / -300):</strong> Confirm Tailscale/VPN is enabled on your phone and your HTTPS URL uses a valid public TLS certificate (Let's Encrypt / Cloudflare).</li>
+    <li><strong>"401 Auth failed":</strong> Re-check <code>AI Bridge Bearer Token</code> in Connect IQ Settings for trailing spaces.</li>
+    <li><strong>On-watch customization options missing after an update:</strong> On System 8+ Garmin watches, remove and re-add Aether Chrono in the watch face picker once to clear Garmin's cached <code>WatchFaceConfig</code> slots.</li>
+  </ul>
+
+  <h2>5. Refund &amp; Support Policy</h2>
+  <p>Paid Garmin Connect IQ Store purchases include Garmin's standard <strong>48-hour refund window</strong> handled directly by Garmin. For technical help, feature requests, or bug reports, contact the developer via the <strong>Contact Developer</strong> link on the Connect IQ Store page (typical response within 48 hours).</p>
+</body>
+</html>
