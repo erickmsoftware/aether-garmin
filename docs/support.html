@@ -32,7 +32,7 @@
 
   <h2 id="bridge">2. Connecting Aether AI &amp; Optional Bridge Telemetry</h2>
   <ol>
-    <li>Deploy the open-source <code>aether-bridge/</code> FastAPI server (supports Ollama, llama.cpp, vLLM, LM Studio, OpenRouter, OpenAI, Whisper STT, NVIDIA/system metrics, and Home Assistant webhooks).</li>
+    <li>Deploy the open-source <a href="https://github.com/erickmsoftware/aether-garmin/tree/main/aether-bridge" target="_blank" rel="noopener"><code>aether-bridge/</code></a> FastAPI server (supports Ollama, llama.cpp, vLLM, LM Studio, OpenRouter, OpenAI, Whisper STT, NVIDIA/system metrics, and Home Assistant webhooks).</li>
     <li>Expose your bridge over valid HTTPS (Garmin Connect rejects self-signed certificates):
       <ul>
         <li><strong>Tailscale Serve (Private VPN — Recommended):</strong> <code>tailscale serve --bg --https=9445 http://127.0.0.1:8796</code> (keep Tailscale active on your paired phone).</li>
