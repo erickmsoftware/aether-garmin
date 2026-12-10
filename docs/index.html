@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aether Suite — Luxury AMOLED Watch Face &amp; Self-Hosted AI Deck for Garmin</title>
-  <meta name="description" content="Aether Chrono and Aether AI for Garmin Connect IQ AMOLED watches: Swiss-inspired horology, 18 themes, 22+ complications, push-to-talk local LLM assistant, and live GPU telemetry." />
+  <meta name="description" content="Aether Chrono and Aether AI for Garmin Connect IQ AMOLED watches: Swiss-inspired horology, 18 themes, 22+ complications, push-to-talk local LLM assistant, and live GPU telemetry. On the Connect IQ Store for $3.99 and $4.99 USD." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://erickmsoftware.github.io/aether-garmin/" />
@@ -122,6 +122,13 @@
       color: #fff;
     }
     .btn:hover { opacity: 0.92; text-decoration: none; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn.ghost:hover { border-color: var(--teal); color: var(--text); opacity: 1; text-decoration: none; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+    .btn-row .btn { margin-top: 0; flex: 1 1 200px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px auto 10px; }
+    .cta-row .btn { margin-top: 0; }
+    .store-note { color: var(--muted); font-size: 0.86rem; text-align: center; }
     .section { padding: 52px 0; border-top: 1px solid var(--border); }
     .section h2 { font-size: 1.75rem; margin-bottom: 10px; }
     .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 760px; }
@@ -220,7 +227,7 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">GARMIN CONNECT IQ · MULTI-RESOLUTION AMOLED · v3.0</div>
+      <div class="eyebrow">GARMIN CONNECT IQ · MULTI-RESOLUTION AMOLED · v3.0.1</div>
       <h1>Precision Horology Meets<br />Private Wrist Intelligence.</h1>
       <p class="lead">
         Engineered natively in Monkey C for Garmin AMOLED smartwatches. Run <strong>Aether Chrono</strong> 100% standalone out of the box, or connect your self-hosted LLM, GPU homelab, and smart home with <strong>Aether AI</strong> and our open-source bridge.
@@ -231,6 +238,11 @@
         <div class="stat"><strong>22+</strong><span>Complications</span></div>
         <div class="stat"><strong>0</strong><span>Cloud Tracking</span></div>
       </div>
+      <div class="cta-row">
+        <a class="btn" href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Get Aether Chrono — $3.99 USD</a>
+        <a class="btn ghost" href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get Aether AI — $4.99 USD</a>
+      </div>
+      <p class="store-note">Both apps are live on the Garmin Connect IQ Store · one-time purchase · Garmin's standard 48-hour refund window</p>
     </section>
 
     <section id="apps" class="grid">
@@ -239,7 +251,7 @@
         <div class="card-body">
           <div class="card-head">
             <h2>Aether Chrono</h2>
-            <span class="price">Watch Face · $4.00 USD</span>
+            <span class="price">Watch Face · $3.99 USD</span>
           </div>
           <p>Swiss-inspired luxury watch face supporting 46 round AMOLED Garmin watches (360px to 466px) with zero-polling standalone battery optimization.</p>
           <ul class="feats">
@@ -249,7 +261,10 @@
             <li>Native System 8+ on-watch <code>WatchFaceConfig</code> customization</li>
             <li>OLED-safe pixel-shifting Always-On Display (5 AOD styles)</li>
           </ul>
-          <a class="btn" href="support.html#chrono">Setup Guide &amp; 46 Supported Watches</a>
+          <div class="btn-row">
+            <a class="btn" href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Get on Connect IQ Store · $3.99</a>
+            <a class="btn ghost" href="support.html#chrono">Setup Guide &amp; 46 Watches</a>
+          </div>
         </div>
       </article>
 
@@ -258,7 +273,7 @@
         <div class="card-body">
           <div class="card-head">
             <h2>Aether AI</h2>
-            <span class="price cyan">Companion App · $5.00 USD</span>
+            <span class="price cyan">Companion App · $4.99 USD</span>
           </div>
           <p>Private push-to-talk AI assistant, smart home control deck, and live GPU cluster monitor for all 23 CIQ 6.0.3+ mic-equipped round AMOLED watches.</p>
           <ul class="feats">
@@ -268,7 +283,10 @@
             <li>Smart home scene &amp; speaker deck + service restart controls</li>
             <li>100% private: talks solely to your own self-hosted HTTPS bridge</li>
           </ul>
-          <a class="btn" href="support.html#bridge">Deploy Open-Source Bridge</a>
+          <div class="btn-row">
+            <a class="btn" href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get on Connect IQ Store · $4.99</a>
+            <a class="btn ghost" href="support.html#bridge">Deploy Open-Source Bridge</a>
+          </div>
         </div>
       </article>
     </section>
@@ -323,6 +341,8 @@ tailscale serve --bg --https=9445 http://127.0.0.1:8796</pre>
   <footer class="container">
     <div>© 2026 Aether Suite by Erick Murillo. Independent software — not affiliated with or endorsed by Garmin Ltd.</div>
     <div>
+      <a href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Aether Chrono · $3.99</a> &nbsp;·&nbsp;
+      <a href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Aether AI · $4.99</a> &nbsp;·&nbsp;
       <a href="support.html">Support &amp; FAQ</a> &nbsp;·&nbsp;
       <a href="privacy.html">Privacy Policy</a>
     </div>

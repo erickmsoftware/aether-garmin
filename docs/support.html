@@ -17,20 +17,39 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip { background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; }
     .chip.pro { border-color: rgba(45, 212, 191, 0.35); color: #99f6e4; }
+    .store-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 20px; }
+    .store-btn { display: inline-block; padding: 11px 18px; border-radius: 12px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #0f766e, #0284c7); }
+    .store-btn:hover { opacity: 0.92; text-decoration: none; }
+    .store-btn.alt { background: transparent; border: 1px solid #1e293b; color: #94a3b8; }
+    .store-btn.alt:hover { border-color: #2dd4bf; color: #e2e8f0; opacity: 1; }
+    .price-line { color: #94a3b8; font-size: 0.92rem; }
   </style>
 </head>
 <body>
   <p><a href="index.html">← Back to Aether Suite</a></p>
   <h1>Setup Guide, Compatibility &amp; Support</h1>
 
-  <h2 id="chrono">1. Aether Chrono (Watch Face)</h2>
   <div class="box">
+    <h3>Get the Apps — Live on the Garmin Connect IQ Store</h3>
+    <div class="store-cta">
+      <a class="store-btn" href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Get Aether Chrono — $3.99 USD</a>
+      <a class="store-btn alt" href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get Aether AI — $4.99 USD</a>
+    </div>
+    <p class="price-line">One-time purchase through Garmin Connect IQ Commerce (<strong>v3.0.1</strong>). Purchases are handled entirely by Garmin and include Garmin's standard 48-hour refund window.</p>
+  </div>
+
+  <h2 id="chrono">1. Aether Chrono (Watch Face) — $3.99 USD</h2>
+  <div class="box">
+    <p><a href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Get Aether Chrono on the Connect IQ Store →</a></p>
     <h3>Works 100% Standalone Out of the Box</h3>
     <p>No server, API key, or subscription is required. Customize all 7 layouts, 18 themes, 5 sculpted hand sets, 7 dial finishes, 5 outer bezels, and 22+ complications in the <strong>Garmin Connect IQ</strong> mobile app — or directly on your wrist on all 23 System 8+ AMOLED watches via <strong>Hold UP → Watch Face → Customize</strong>.</p>
     <p><strong>Touch-and-Hold:</strong> Press and hold any complication card on supported touch AMOLED watches to launch the native Garmin widget.</p>
   </div>
 
-  <h2 id="bridge">2. Connecting Aether AI &amp; Optional Bridge Telemetry</h2>
+  <h2 id="bridge">2. Connecting Aether AI ($4.99 USD) &amp; Optional Bridge Telemetry</h2>
+  <div class="box">
+    <p><a href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get Aether AI on the Connect IQ Store →</a></p>
+  </div>
   <ol>
     <li>Deploy the open-source <a href="https://github.com/erickmsoftware/aether-garmin/tree/main/aether-bridge" target="_blank" rel="noopener"><code>aether-bridge/</code></a> FastAPI server (supports Ollama, llama.cpp, vLLM, LM Studio, OpenRouter, OpenAI, Whisper STT, NVIDIA/system metrics, and Home Assistant webhooks).</li>
     <li>Expose your bridge over valid HTTPS (Garmin Connect rejects self-signed certificates):
@@ -67,9 +86,15 @@
     <li><strong>"Link timeout" (-2 / -300):</strong> Confirm Tailscale/VPN is enabled on your phone and your HTTPS URL uses a valid public TLS certificate (Let's Encrypt / Cloudflare).</li>
     <li><strong>"401 Auth failed":</strong> Re-check <code>AI Bridge Bearer Token</code> in Connect IQ Settings for trailing spaces.</li>
     <li><strong>On-watch customization options missing after an update:</strong> On System 8+ Garmin watches, remove and re-add Aether Chrono in the watch face picker once to clear Garmin's cached <code>WatchFaceConfig</code> slots.</li>
+    <li><strong>Purchase or checkout trouble:</strong> Buy from the Connect IQ Store web listing above on a desktop browser, or from the Connect IQ mobile app while signed in with the same Garmin account as your watch. If a card/wallet fails, retry with a standard credit card or wait for the new listing to fully propagate.</li>
   </ul>
 
   <h2>5. Refund &amp; Support Policy</h2>
   <p>Paid Garmin Connect IQ Store purchases include Garmin's standard <strong>48-hour refund window</strong> handled directly by Garmin. For technical help, feature requests, or bug reports, contact the developer via the <strong>Contact Developer</strong> link on the Connect IQ Store page (typical response within 48 hours).</p>
+  <p>
+    Store listings:
+    <a href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Aether Chrono ($3.99 USD)</a> ·
+    <a href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Aether AI ($4.99 USD)</a>
+  </p>
 </body>
 </html>

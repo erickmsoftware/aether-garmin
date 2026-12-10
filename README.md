@@ -4,6 +4,15 @@
 
 Official documentation, privacy & setup portal, and open-source **Self-Hosted HTTPS Bridge (`aether-bridge`)** for **Aether Chrono** (Luxury AMOLED Watch Face) and **Aether AI** (Push-to-Talk Voice & Homelab Command Deck).
 
+## Live on the Garmin Connect IQ Store
+
+| App | Store Link | Price |
+| --- | --- | --- |
+| **Aether Chrono** — Luxury & AI Watch Face | [apps.garmin.com/apps/9efdaf71…](https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b) | **$3.99 USD** |
+| **Aether AI** — Voice & Homelab Deck | [apps.garmin.com/apps/05c83a60…](https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43) | **$4.99 USD** |
+
+Both are `v3.0.1`, one-time purchase through Garmin Connect IQ Commerce (Garmin's standard 48-hour refund window). Pricing uses Garmin's `.99` tier — `.00` prices are not permitted.
+
 - **Website & Live Interface Gallery:** [docs/index.html](docs/index.html)
 - **Setup Guide & 46 Supported Watches:** [docs/support.html](docs/support.html)
 - **Privacy Policy (GDPR):** [docs/privacy.html](docs/privacy.html)
