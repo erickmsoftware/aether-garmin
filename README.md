@@ -1,8 +1,10 @@
-# Aether Suite for Garmin Connect IQ (`v3.0.1`)
+# Aether Suite for Garmin Connect IQ (`v3.0.1` live · `v3.1.1` 7-language staged)
 
 ![Aether Chrono](docs/assets/aether-chrono-banner.png)
 
 Official documentation, privacy & setup portal, and open-source **Self-Hosted HTTPS Bridge (`aether-bridge`)** for **Aether Chrono** (Luxury AMOLED Watch Face) and **Aether AI** (Push-to-Talk Voice & Homelab Command Deck).
+
+**Languages:** `EN` · `DE` · `ES` · `FR` · `IT` · `ZH` · `JA` — the upcoming `v3.1.1` localizes every app settings and watch-face configuration string for both apps, with localized `1440×720` Featured-Carousel hero banners for each language. `v3.1.1` is staged and **not yet published**: the Connect IQ Store currently serves `v3.0.1` in English.
 
 ## Live on the Garmin Connect IQ Store
 
@@ -12,6 +14,8 @@ Official documentation, privacy & setup portal, and open-source **Self-Hosted HT
 | **Aether AI** — Voice & Homelab Deck | [apps.garmin.com/apps/05c83a60…](https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43) | **$4.99 USD** |
 
 Both are `v3.0.1`, one-time purchase through Garmin Connect IQ Commerce (Garmin's standard 48-hour refund window). Pricing uses Garmin's `.99` tier — `.00` prices are not permitted.
+
+**Buy on your phone:** Garmin has closed web-store installs and purchases, so a listing opened on a computer is view-only. Open the Store link on the paired smartphone and it hands off to the **Connect IQ Store** app; keep that app open on **My Device** until the install lands (~1 minute of Bluetooth sync).
 
 - **Website & Live Interface Gallery:** [docs/index.html](docs/index.html)
 - **Setup Guide & 46 Supported Watches:** [docs/support.html](docs/support.html)

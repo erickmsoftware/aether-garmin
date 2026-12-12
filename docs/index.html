@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aether Suite — Luxury AMOLED Watch Face &amp; Self-Hosted AI Deck for Garmin</title>
-  <meta name="description" content="Aether Chrono and Aether AI for Garmin Connect IQ AMOLED watches: Swiss-inspired horology, 18 themes, 22+ complications, push-to-talk local LLM assistant, and live GPU telemetry. On the Connect IQ Store for $3.99 and $4.99 USD." />
+  <meta name="description" content="Aether Chrono and Aether AI for Garmin Connect IQ AMOLED watches: Swiss-inspired horology, 18 themes, 22+ complications, push-to-talk local LLM assistant, and live GPU telemetry. Localized in English, German, Spanish, French, Italian, Chinese and Japanese (v3.1.1). On the Connect IQ Store for $3.99 and $4.99 USD." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://erickmsoftware.github.io/aether-garmin/" />
@@ -128,7 +128,24 @@
     .btn-row .btn { margin-top: 0; flex: 1 1 200px; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px auto 10px; }
     .cta-row .btn { margin-top: 0; }
+    .langs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 auto 4px;
+      padding: 7px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .langs strong { color: var(--text); letter-spacing: 0.14em; font-weight: 700; }
+    .langs .dot { color: var(--teal); }
     .store-note { color: var(--muted); font-size: 0.86rem; text-align: center; }
+    .store-note strong { color: #cbd5e1; }
     .section { padding: 52px 0; border-top: 1px solid var(--border); }
     .section h2 { font-size: 1.75rem; margin-bottom: 10px; }
     .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 760px; }
@@ -227,11 +244,16 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">GARMIN CONNECT IQ · MULTI-RESOLUTION AMOLED · v3.0.1</div>
+      <div class="eyebrow">GARMIN CONNECT IQ · MULTI-RESOLUTION AMOLED · v3.1.1</div>
       <h1>Precision Horology Meets<br />Private Wrist Intelligence.</h1>
       <p class="lead">
         Engineered natively in Monkey C for Garmin AMOLED smartwatches. Run <strong>Aether Chrono</strong> 100% standalone out of the box, or connect your self-hosted LLM, GPU homelab, and smart home with <strong>Aether AI</strong> and our open-source bridge.
       </p>
+      <div class="langs">
+        <strong>EN · DE · ES · FR · IT · ZH · JA</strong>
+        <span class="dot">·</span>
+        <span>7 languages — added in v3.1.1, rolling out to the Store</span>
+      </div>
       <div class="stats">
         <div class="stat"><strong>46</strong><span>AMOLED Watches</span></div>
         <div class="stat"><strong>18</strong><span>Luxury Themes</span></div>
@@ -242,7 +264,10 @@
         <a class="btn" href="https://apps.garmin.com/apps/9efdaf71-83ff-45f0-a5b5-e50f8f79642b" target="_blank" rel="noopener">Get Aether Chrono — $3.99 USD</a>
         <a class="btn ghost" href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get Aether AI — $4.99 USD</a>
       </div>
-      <p class="store-note">Both apps are live on the Garmin Connect IQ Store · one-time purchase · Garmin's standard 48-hour refund window</p>
+      <p class="store-note">
+        Current Store build: <strong>v3.0.1</strong> · <strong>v3.1.1</strong> with all 7 languages is being published · one-time purchase · Garmin's standard 48-hour refund window.<br />
+        <strong>Buy on your phone:</strong> Garmin has closed web-store installs and purchases, so a listing opened on a computer is view-only — open the Store link on your paired smartphone and it hands off to the <strong>Connect IQ Store</strong> app. Keep that app open on <strong>My Device</strong> until the install appears (~1 minute of Bluetooth sync).
+      </p>
     </section>
 
     <section id="apps" class="grid">
@@ -259,6 +284,7 @@
             <li>18 curated themes, 5 sculpted hand sets, 7 dial finishes &amp; 5 bezels</li>
             <li>22+ live health, weather, sun &amp; optional cluster telemetry complications</li>
             <li>Native System 8+ on-watch <code>WatchFaceConfig</code> customization</li>
+            <li>Localized in 7 languages — EN · DE · ES · FR · IT · ZH · JA (v3.1.1)</li>
             <li>OLED-safe pixel-shifting Always-On Display (5 AOD styles)</li>
           </ul>
           <div class="btn-row">
@@ -282,6 +308,7 @@
             <li>Live multi-node GPU utilization bars, temps, VRAM &amp; wattage</li>
             <li>Smart home scene &amp; speaker deck + service restart controls</li>
             <li>100% private: talks solely to your own self-hosted HTTPS bridge</li>
+            <li>Localized in 7 languages — EN · DE · ES · FR · IT · ZH · JA (v3.1.1)</li>
           </ul>
           <div class="btn-row">
             <a class="btn" href="https://apps.garmin.com/apps/05c83a60-2e84-46be-a531-b9892df48c43" target="_blank" rel="noopener">Get on Connect IQ Store · $4.99</a>
